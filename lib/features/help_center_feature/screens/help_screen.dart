@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+import 'package:shopery/components/atoms/nav_item_model.dart';
+import 'package:shopery/components/molecules/custom_nav_bar.dart';
+import 'package:shopery/features/help_center_feature/screens/customer_service_screen.dart';
+
+class HelpScreen extends StatelessWidget {
+  const HelpScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        elevation: 0,
+        backgroundColor: Colors.white,
+        foregroundColor: Colors.black,
+        leading: IconButton(
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 20,
+            color: Colors.black,
+          ),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: const Text(
+          "Help Center",
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+        ),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(
+              Icons.notifications_outlined,
+              color: Colors.black,
+              size: 24,
+            ),
+            onPressed: () {},
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                _buildHelpItem(
+                  context,
+                  Icons.headset_mic_outlined,
+                  "Customer Service",
+                ),
+                const SizedBox(height: 16),
+                _buildHelpItem(
+                  context,
+                  Icons.chat_bubble_outline_outlined,
+                  "Whatsapp",
+                ),
+                const SizedBox(height: 16),
+                _buildHelpItem(context, Icons.language, "Website"),
+                const SizedBox(height: 16),
+                _buildHelpItem(context, Icons.facebook, "Facebook"),
+                const SizedBox(height: 16),
+                _buildHelpItem(context, Icons.alternate_email, "Twitter"),
+                const SizedBox(height: 16),
+                _buildHelpItem(context, Icons.camera_alt_outlined, "Instagram"),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHelpItem(BuildContext context, IconData icon, String title) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFEEEEEE)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: ListTile(
+        leading: Icon(icon, color: Colors.black87, size: 24),
+        title: Text(
+          title,
+          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        onTap: () {
+          if (title == "Customer Service") {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const CustomerServiceScreen()),
+            );
+          }
+        },
+      ),
+    );
+  }
+}

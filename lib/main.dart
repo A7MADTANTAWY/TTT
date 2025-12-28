@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shopery/features/auth/bloc/splash/splash_event.dart';
 import 'package:shopery/features/auth/bloc/login/login_bloc.dart';
 import 'package:shopery/features/auth/bloc/splash/splash_bloc.dart';
-import 'package:shopery/features/auth/screens/main_screen.dart';
+import 'package:shopery/features/main_screen/main_screen.dart' show MainScreen;
 import 'package:shopery/routes/app_routes.dart';
 import 'package:shopery/services/auth_service.dart';
 
